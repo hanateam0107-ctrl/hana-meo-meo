@@ -1,1 +1,237 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hana Meo Meo - Đọc truyện tranh</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #faf8ff;
+      color: #393044;
+    }
+
+    header {
+      background: white;
+      padding: 18px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 12px #0000000c;
+    }
+
+    .logo {
+      color: #a477d5;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: #655477;
+      text-decoration: none;
+      margin-left: 16px;
+      font-size: 14px;
+    }
+
+    .hero {
+      margin: 25px auto;
+      padding: 35px 25px;
+      max-width: 1100px;
+      border-radius: 20px;
+      background: linear-gradient(120deg, #eadcff, #ffe5f1);
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #76677f;
+      line-height: 1.6;
+    }
+
+    .search {
+      display: block;
+      width: 90%;
+      max-width: 500px;
+      margin: 25px auto;
+      padding: 14px;
+      border: 1px solid #e5d9f1;
+      border-radius: 30px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 10px 15px;
+    }
+
+    .section-title {
+      font-size: 21px;
+      margin: 25px 0 18px;
+      color: #8056aa;
+    }
+
+    .genres {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .genre {
+      background: #eee5fb;
+      color: #8056aa;
+      padding: 10px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    .stories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .story {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px #00000008;
+    }
+
+    .cover {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #eee5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #a18ab5;
+      font-size: 13px;
+    }
+
+    .story-info {
+      padding: 10px;
+    }
+
+    .story h3 {
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .story p {
+      color: #999;
+      font-size: 12px;
+    }
+
+    footer {
+      margin-top: 45px;
+      padding: 25px;
+      text-align: center;
+      background: white;
+      color: #9585a4;
+      font-size: 13px;
+    }
+
+    @media (max-width: 500px) {
+      header {
+        padding: 15px;
+      }
+
+      nav a {
+        margin-left: 8px;
+        font-size: 12px;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      .hero {
+        margin: 15px;
+      }
+
+      .stories {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🐱 Hana Meo Meo</div>
+  <nav>
+    <a href="#">Trang chủ</a>
+    <a href="#">Thể loại</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Welcome to Hana Meo Meo ♡</h1>
+  <p>Thế giới truyện tranh dành cho bạn.</p>
+  <p>Khám phá những câu chuyện thú vị mỗi ngày!</p>
+</section>
+
+<input class="search" type="search"
+  placeholder="Tìm kiếm truyện tranh...">
+
+<main>
+  <h2 class="section-title">Thể loại truyện</h2>
+
+  <div class="genres">
+    <span class="genre">Romance</span>
+    <span class="genre">Drama</span>
+    <span class="genre">Fantasy</span>
+    <span class="genre">Comedy</span>
+    <span class="genre">Action</span>
+    <span class="genre">Adult 18+</span>
+  </div>
+
+  <h2 class="section-title">Truyện mới cập nhật</h2>
+
+  <div class="stories">
+    <article class="story">
+      <div class="cover">Ảnh bìa truyện</div>
+      <div class="story-info">
+        <h3>Truyện mẫu số 1</h3>
+        <p>Chapter 01</p>
+      </div>
+    </article>
+
+    <article class="story">
+      <div class="cover">Ảnh bìa truyện</div>
+      <div class="story-info">
+        <h3>Truyện mẫu số 2</h3>
+        <p>Chapter 01</p>
+      </div>
+    </article>
+
+    <article class="story">
+      <div class="cover">Ảnh bìa truyện</div>
+      <div class="story-info">
+        <h3>Truyện mẫu số 3</h3>
+        <p>Chapter 01</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer>
+  © 2026 Hana Meo Meo. All rights reserved.
+</footer>
+
+</body>
+</html>
+
