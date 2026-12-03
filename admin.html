@@ -239,7 +239,53 @@ async function deleteStory(id) {
     message(error.message, true);
   }
 }
+async function uploadCover() {
+  try {
+    const storyId = document.getElementById("storySelect").value;
+    const file = document.getElementById("coverFile").files[0];
 
+    if (!storyId) {
+      return message("Hãy chọn truyện trước.", true);
+    }
+
+    if (!file) {
+      return message("Bạn chưa chọn ảnh bìa.", true);
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      return message("Ảnh phải nhỏ hơn 10 MB.", true);
+    }
+
+    const form = new FormData();
+    form.append("file", file);
+
+    message("Đang tải ảnh bìa lên...");
+
+    const result = await api(
+      "/api/stories/" + storyId + "/cover",
+      {
+        method: "POST",
+        body: form
+      }
+    );
+
+    const preview = document.getElementById("coverPreview");
+    preview.replaceChildren();
+
+    const img = document.createElement("img");
+    img.src = result.cover_url;
+    img.style.width = "140px";
+    img.style.marginTop = "12px";
+    img.style.borderRadius = "10px";
+    preview.appendChild(img);
+
+    document.getElementById("coverFile").value = "";
+
+    message("Đã cập nhật ảnh bìa thành công!");
+  } catch (error) {
+    message(error.message, true);
+  }
+}
 async function addChapter() {
   try {
     const storyId = document.getElementById("storySelect").value;
