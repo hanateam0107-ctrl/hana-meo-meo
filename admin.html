@@ -258,45 +258,6 @@ async function loadStories() {
     item.append(title, detail, document.createElement("br"), del);
     container.appendChild(item);
   });
- {
-  const data = await api("/api/stories");
-  storiesData = data;
-
-  const container = document.getElementById("stories");
-  const select = document.getElementById("storySelect");
-
-  container.innerHTML = "";
-  select.innerHTML = '<option value="">-- Chọn truyện --</option>';
-
-  if (!data.length) {
-    container.textContent = "Chưa có truyện nào.";
-    return;
-  }
-
-  data.forEach(story => {
-    const option = document.createElement("option");
-    option.value = story.id;
-    option.textContent = story.title;
-    select.appendChild(option);
-
-    const item = document.createElement("div");
-    item.className = "story";
-
-    const title = document.createElement("strong");
-    title.textContent = story.title;
-
-    const detail = document.createElement("small");
-    detail.textContent = "ID: " + story.id + " | " + story.status;
-
-    const del = document.createElement("button");
-    del.className = "danger";
-    del.textContent = "Xóa truyện";
-    del.onclick = () => deleteStory(story.id);
-
-    item.append(title, detail, document.createElement("br"), del);
-    container.appendChild(item);
-  });
-}
 
 async function addStory() {
   try {
