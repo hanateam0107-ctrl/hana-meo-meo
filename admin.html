@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hana Meo Meo - Quản trị</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f4f8;color:#302638;font-family:Arial,sans-serif}
+header{background:#33243b;color:white;padding:22px;text-align:center}
+header h1{margin:0;color:#ffb6d5}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 14px #0000000b}
+h2{font-size:19px;margin-top:0}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ddd;border-radius:8px;font-size:15px}
+textarea{min-height:85px}
+button{background:#b94d85;color:white;border:0;border-radius:8px;padding:12px 18px;font-size:14px;font-weight:bold;cursor:pointer;margin:4px}
+button:hover{opacity:.85}
+button.danger{background:#bd4141}
+.story{border:1px solid #eee;padding:12px;border-radius:9px;margin:10px 0}
+.story strong{display:block;margin-bottom:8px}
+small{color:#777}
+#message{padding:12px;border-radius:8px;margin:10px 0;display:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Hana Meo Meo</h1>
+<p>TRANG QUẢN TRỊ TRUYỆN</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>🔐 Đăng nhập quản trị</h2>
+<input id="token" type="password" placeholder="Nhập ADMIN_UPLOAD_TOKEN">
+<button onclick="login()">Kết nối</button>
+<div id="message"></div>
+</div>
+
+<div class="card">
+<h2>📚 Thêm truyện mới</h2>
+<input id="title" placeholder="Tên truyện *">
+<input id="cover" placeholder="Đường dẫn ảnh bìa (có thể để trống)">
+<textarea id="description" placeholder="Mô tả truyện"></textarea>
+<input id="genres" placeholder="Thể loại, ví dụ: Romance, Drama">
+<select id="status">
+<option value="ongoing">Đang tiến hành</option>
+<option value="completed">Đã hoàn thành</option>
+<option value="hiatus">Tạm ngưng</option>
+</select>
+<select id="age">
+<option value="general">General</option>
+<option value="mature">Mature</option>
+<option value="adult">Adult</option>
+</select>
+<button onclick="addStory()">+ Thêm truyện</button>
+</div>
+
+<div class="card">
+<h2>📖 Danh sách truyện</h2>
+<button onclick="loadStories()">Làm mới danh sách</button>
+<div id="stories">Chưa tải danh sách.</div>
+</div>
+
+<div class="card">
+<h2>➕ Tạo chương mới</h2>
+<select id="storySelect">
+<option value="">-- Chọn truyện --</option>
+</select>
+<input id="chapterNumber" type="number" step="0.1" placeholder="Số chương, ví dụ: 1">
+<input id="chapterTitle" placeholder="Tên chương">
+<button onclick="addChapter()">Tạo chương</button>
+</div>
+
+<div class="card">
+<h2>🖼️ Upload ảnh chương</h2>
+<select id="chapterSelect">
+<option value="">-- Chọn chương --</option>
+</select>
+<input id="images" type="file" accept="image/*" multiple>
+<small>Chọn tối đa 30 ảnh, mỗi ảnh không quá 10 MB.</small>
+<br><br>
+<button onclick="uploadImages()">Upload ảnh</button>
+</div>
+
+</main>
+
+<script>
+const API = "https://hana-meo-meo-api.hanameomeo.workers.dev";
+let adminToken = "";
+let storiesData = [];
+
+function message(text, error = false) {
+  const box = document.getElementById("message");
+  box.style.display = "block";
+  box.style.background = error ? "#ffe5e5" : "#e5f7e9";
+  box.style.color = error ? "#a00" : "#176b2b";
+  box.textContent = text;
+}
+
+async function api(path, options = {}) {
+  const headers = {
+    ...(options.headers || {})
+  };
+
+  if (adminToken) {
+    headers.Authorization = "Bearer " + adminToken;
+  }
+
+  const response = await fetch(API + path, {
+    ...options,
+    headers
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Có lỗi xảy ra");
+  }
+
+  return data;
+}
+
+async function login() {
+  adminToken = document.getElementById("token").value.trim();
+
+  if (!adminToken) {
+    message("Vui lòng nhập mật khẩu quản trị.", true);
+    return;
+  }
+
+  try {
+    await loadStories();
+    message("Kết nối thành công!");
+  } catch (error) {
+    adminToken = "";
+    message(error.message, true);
+  }
+}
+
+async function loadStories() {
+  const data = await api("/api/stories");
+  storiesData = data;
+
+  const container = document.getElementById("stories");
+  const select = document.getElementById("storySelect");
+
+  container.innerHTML = "";
+  select.innerHTML = '<option value="">-- Chọn truyện --</option>';
+
+  if (!data.length) {
+    container.textContent = "Chưa có truyện nào.";
+    return;
+  }
+
+  data.forEach(story => {
+    const option = document.createElement("option");
+    option.value = story.id;
+    option.textContent = story.title;
+    select.appendChild(option);
+
+    const item = document.createElement("div");
+    item.className = "story";
+
+    const title = document.createElement("strong");
+    title.textContent = story.title;
+
+    const detail = document.createElement("small");
+    detail.textContent = "ID: " + story.id + " | " + story.status;
+
+    const del = document.createElement("button");
+    del.className = "danger";
+    del.textContent = "Xóa truyện";
+    del.onclick = () => deleteStory(story.id);
+
+    item.append(title, detail, document.createElement("br"), del);
+    container.appendChild(item);
+  });
+}
+
+async function addStory() {
+  try {
+    const title = document.getElementById("title").value.trim();
+
+    if (!title) {
+      return message("Bạn chưa nhập tên truyện.", true);
+    }
+
+    await api("/api/stories", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        title,
+        cover_url: document.getElementById("cover").value.trim(),
+        description: document.getElementById("description").value,
+        genres: document.getElementById("genres").value,
+        status: document.getElementById("status").value,
+        age_rating: document.getElementById("age").value
+      })
+    });
+
+    message("Đã thêm truyện thành công!");
+
+    document.getElementById("title").value = "";
+    document.getElementById("cover").value = "";
+    document.getElementById("description").value = "";
+    document.getElementById("genres").value = "";
+
+    await loadStories();
+  } catch (error) {
+    message(error.message, true);
+  }
+}
+
+async function deleteStory(id) {
+  if (!confirm("Bạn chắc chắn muốn xóa truyện này và toàn bộ chương của nó?")) return;
+
+  try {
+    await api("/api/stories/" + id, {method: "DELETE"});
+    message("Đã xóa truyện.");
+    await loadStories();
+  } catch (error) {
+    message(error.message, true);
+  }
+}
+
+async function addChapter() {
+  try {
+    const storyId = document.getElementById("storySelect").value;
+    const number = document.getElementById("chapterNumber").value;
+
+    if (!storyId || number === "") {
+      return message("Hãy chọn truyện và nhập số chương.", true);
+    }
+
+    const result = await api("/api/stories/" + storyId + "/chapters", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        chapter_number: Number(number),
+        title: document.getElementById("chapterTitle").value
+      })
+    });
+
+    message("Đã tạo chương " + number + "!");
+
+    document.getElementById("chapterTitle").value = "";
+    document.getElementById("chapterNumber").value = "";
+
+    await loadChapters(storyId);
+  } catch (error) {
+    message(error.message, true);
+  }
+}
+
+async function loadChapters(storyId) {
+  const select = document.getElementById("chapterSelect");
+  select.innerHTML = '<option value="">-- Chọn chương --</option>';
+
+  if (!storyId) return;
+
+  const chapters = await api("/api/stories/" + storyId + "/chapters");
+
+  chapters.forEach(chapter => {
+    const option = document.createElement("option");
+    option.value = chapter.id;
+    option.textContent =
+      "Chương " + chapter.chapter_number +
+      (chapter.title ? " - " + chapter.title : "");
+    select.appendChild(option);
+  });
+}
+
+document.getElementById("storySelect").addEventListener("change", event => {
+  loadChapters(event.target.value).catch(error => message(error.message, true));
+});
+
+async function uploadImages() {
+  try {
+    const chapterId = document.getElementById("chapterSelect").value;
+    const files = document.getElementById("images").files;
+
+    if (!chapterId) {
+      return message("Hãy chọn chương trước.", true);
+    }
+
+    if (!files.length) {
+      return message("Bạn chưa chọn ảnh.", true);
+    }
+
+    if (files.length > 30) {
+      return message("Chỉ được chọn tối đa 30 ảnh mỗi lần.", true);
+    }
+
+    const form = new FormData();
+
+    for (const file of files) {
+      form.append("files", file);
+    }
+
+    message("Đang upload ảnh, vui lòng chờ...");
+
+    const result = await api(
+      "/api/chapters/" + chapterId + "/images",
+      {
+        method: "POST",
+        body: form
+      }
+    );
+
+    message("Upload thành công " + result.images.length + " ảnh!");
+    document.getElementById("images").value = "";
+  } catch (error) {
+    message(error.message, true);
+  }
+}
+</script>
+
+</body>
+</html>
