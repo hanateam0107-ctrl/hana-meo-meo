@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hana Meo Meo - Quản trị</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f7f4f8;color:#302638;font-family:Arial,sans-serif}
@@ -22,30 +23,12 @@ button.danger{background:#bd4141}
 .story strong{display:block;margin-bottom:8px}
 small{color:#777}
 #message{padding:12px;border-radius:8px;margin:10px 0;display:none}
-  .genre-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 12px 0 20px;
-}
-
-.genre-grid label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px;
-  background: #faf5ff;
-  border-radius: 8px;
-  font-size: 14px;
-}
-
-.genre-grid input {
-  width: 17px;
-  height: 17px;
-  margin: 0;
-}
+.genre-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 20px}
+.genre-grid label{display:flex;align-items:center;gap:8px;padding:10px;background:#faf5ff;border-radius:8px;font-size:14px}
+.genre-grid input{width:17px;height:17px;margin:0}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -64,42 +47,47 @@ small{color:#777}
 
 <div class="card">
 <h2>📚 Thêm truyện mới</h2>
+
 <input id="title" placeholder="Tên truyện *">
 <input id="cover" placeholder="Đường dẫn ảnh bìa (có thể để trống)">
 <textarea id="description" placeholder="Mô tả truyện"></textarea>
-  <h3>Thể loại truyện</h3>
+
+<h3>Thể loại truyện</h3>
 <div id="genreOptions" class="genre-grid">
-  <label><input type="checkbox" value="18+"> 18+</label>
-  <label><input type="checkbox" value="Ngôn Tình"> Ngôn Tình</label>
-  <label><input type="checkbox" value="Comedy"> Comedy</label>
-  <label><input type="checkbox" value="Drama"> Drama</label>
-  <label><input type="checkbox" value="Huyền Huyễn"> Huyền Huyễn</label>
-  <label><input type="checkbox" value="Romance"> Romance</label>
-  <label><input type="checkbox" value="School Life"> School Life</label>
-  <label><input type="checkbox" value="Slice of Life"> Slice of Life</label>
-  <label><input type="checkbox" value="Historical"> Historical</label>
-  <label><input type="checkbox" value="Kinh Dị"> Kinh Dị</label>
-  <label><input type="checkbox" value="Mystery"> Mystery</label>
-  <label><input type="checkbox" value="Tâm Lý"> Tâm Lý</label>
-  <label><input type="checkbox" value="Harem"> Harem</label>
-  <label><input type="checkbox" value="Hiện Đại"> Hiện Đại</label>
-  <label><input type="checkbox" value="Âu Cổ"> Âu Cổ</label>
-  <label><input type="checkbox" value="Thanh Mai Trúc Mã"> Thanh Mai Trúc Mã</label>
-  <label><input type="checkbox" value="Nhân Thú"> Nhân Thú</label>
-  <label><input type="checkbox" value="Manhwa"> Manhwa</label>
-  <label><input type="checkbox" value="Manhua"> Manhua</label>
-  <label><input type="checkbox" value="Manga"> Manga</label>
+<label><input type="checkbox" value="18+"> 18+</label>
+<label><input type="checkbox" value="Ngôn Tình"> Ngôn Tình</label>
+<label><input type="checkbox" value="Comedy"> Comedy</label>
+<label><input type="checkbox" value="Drama"> Drama</label>
+<label><input type="checkbox" value="Huyền Huyễn"> Huyền Huyễn</label>
+<label><input type="checkbox" value="Romance"> Romance</label>
+<label><input type="checkbox" value="School Life"> School Life</label>
+<label><input type="checkbox" value="Slice of Life"> Slice of Life</label>
+<label><input type="checkbox" value="Historical"> Historical</label>
+<label><input type="checkbox" value="Kinh Dị"> Kinh Dị</label>
+<label><input type="checkbox" value="Mystery"> Mystery</label>
+<label><input type="checkbox" value="Tâm Lý"> Tâm Lý</label>
+<label><input type="checkbox" value="Harem"> Harem</label>
+<label><input type="checkbox" value="Hiện Đại"> Hiện Đại</label>
+<label><input type="checkbox" value="Âu Cổ"> Âu Cổ</label>
+<label><input type="checkbox" value="Thanh Mai Trúc Mã"> Thanh Mai Trúc Mã</label>
+<label><input type="checkbox" value="Nhân Thú"> Nhân Thú</label>
+<label><input type="checkbox" value="Manhwa"> Manhwa</label>
+<label><input type="checkbox" value="Manhua"> Manhua</label>
+<label><input type="checkbox" value="Manga"> Manga</label>
 </div>
+
 <select id="status">
 <option value="ongoing">Đang tiến hành</option>
 <option value="completed">Đã hoàn thành</option>
 <option value="hiatus">Tạm ngưng</option>
 </select>
+
 <select id="age">
 <option value="Phổ thông">Phổ thông</option>
 <option value="16+">16+</option>
 <option value="18+">18+</option>
 </select>
+
 <button onclick="addStory()">+ Thêm truyện</button>
 </div>
 
@@ -108,42 +96,28 @@ small{color:#777}
 <button onclick="loadStories()">Làm mới danh sách</button>
 <div id="stories">Chưa tải danh sách.</div>
 </div>
-<div class="card">
 
 <div class="card">
-  <h2>🖼️ Thêm ảnh bìa truyện</h2>
+<h2>🖼️ Thêm ảnh bìa truyện</h2>
 
-  <label for="coverStorySelect">Chọn truyện cần thêm ảnh bìa:</label>
-  <select id="coverStorySelect">
-    <option value="">-- Chọn truyện --</option>
-  </select>
+<label for="coverStorySelect">Chọn truyện cần thêm ảnh bìa:</label>
+<select id="coverStorySelect">
+<option value="">-- Chọn truyện --</option>
+</select>
 
-  <input
-    id="coverFile"
-    type="file"
-    accept="image/jpeg,image/png,image/webp,image/gif"
-  >
-
-  <button onclick="uploadCover()">Tải ảnh bìa lên</button>
-
-  <div id="coverPreview"></div>
-</div>
-
-<input
-  id="coverFile"
-  type="file"
-  accept="image/jpeg,image/png,image/webp,image/gif"
->
+<input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
 
 <button onclick="uploadCover()">Tải ảnh bìa lên</button>
-
 <div id="coverPreview"></div>
 </div>
+
 <div class="card">
 <h2>➕ Tạo chương mới</h2>
+
 <select id="storySelect">
 <option value="">-- Chọn truyện --</option>
 </select>
+
 <input id="chapterNumber" type="number" step="0.1" placeholder="Số chương, ví dụ: 1">
 <input id="chapterTitle" placeholder="Tên chương">
 <button onclick="addChapter()">Tạo chương</button>
@@ -151,9 +125,11 @@ small{color:#777}
 
 <div class="card">
 <h2>🖼️ Upload ảnh chương</h2>
+
 <select id="chapterSelect">
 <option value="">-- Chọn chương --</option>
 </select>
+
 <input id="images" type="file" accept="image/*" multiple>
 <small>Chọn tối đa 30 ảnh, mỗi ảnh không quá 10 MB.</small>
 <br><br>
@@ -164,6 +140,7 @@ small{color:#777}
 
 <script>
 const API = "https://hana-meo-meo-api.hanameomeo.workers.dev";
+
 let adminToken = "";
 let storiesData = [];
 
@@ -215,7 +192,6 @@ async function login() {
   }
 }
 
-
 async function loadStories() {
   const data = await api("/api/stories");
   storiesData = data;
@@ -258,6 +234,7 @@ async function loadStories() {
     item.append(title, detail, document.createElement("br"), del);
     container.appendChild(item);
   });
+}
 
 async function addStory() {
   try {
@@ -275,8 +252,8 @@ async function addStory() {
         cover_url: document.getElementById("cover").value.trim(),
         description: document.getElementById("description").value,
         genres: [...document.querySelectorAll(
-  '#genreOptions input:checked'
-)].map(el => el.value).join(", "),
+          '#genreOptions input:checked'
+        )].map(el => el.value).join(", "),
         status: document.getElementById("status").value,
         age_rating: document.getElementById("age").value
       })
@@ -287,11 +264,13 @@ async function addStory() {
     document.getElementById("title").value = "";
     document.getElementById("cover").value = "";
     document.getElementById("description").value = "";
+
     document.querySelectorAll(
-  '#genreOptions input'
-).forEach(el => el.checked = false);
+      '#genreOptions input'
+    ).forEach(el => el.checked = false);
 
     await loadStories();
+
   } catch (error) {
     message(error.message, true);
   }
@@ -360,53 +339,7 @@ async function uploadCover() {
     message(error.message, true);
   }
 }
- {
-  try {
-    const storyId = document.getElementById("storySelect").value;
-    const file = document.getElementById("coverFile").files[0];
 
-    if (!storyId) {
-      return message("Hãy chọn truyện trước.", true);
-    }
-
-    if (!file) {
-      return message("Bạn chưa chọn ảnh bìa.", true);
-    }
-
-    if (file.size > 10 * 1024 * 1024) {
-      return message("Ảnh phải nhỏ hơn 10 MB.", true);
-    }
-
-    const form = new FormData();
-    form.append("file", file);
-
-    message("Đang tải ảnh bìa lên...");
-
-    const result = await api(
-      "/api/stories/" + storyId + "/cover",
-      {
-        method: "POST",
-        body: form
-      }
-    );
-
-    const preview = document.getElementById("coverPreview");
-    preview.replaceChildren();
-
-    const img = document.createElement("img");
-    img.src = result.cover_url;
-    img.style.width = "140px";
-    img.style.marginTop = "12px";
-    img.style.borderRadius = "10px";
-    preview.appendChild(img);
-
-    document.getElementById("coverFile").value = "";
-
-    message("Đã cập nhật ảnh bìa thành công!");
-  } catch (error) {
-    message(error.message, true);
-  }
-}
 async function addChapter() {
   try {
     const storyId = document.getElementById("storySelect").value;
@@ -416,7 +349,7 @@ async function addChapter() {
       return message("Hãy chọn truyện và nhập số chương.", true);
     }
 
-    const result = await api("/api/stories/" + storyId + "/chapters", {
+    await api("/api/stories/" + storyId + "/chapters", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({
@@ -431,6 +364,7 @@ async function addChapter() {
     document.getElementById("chapterNumber").value = "";
 
     await loadChapters(storyId);
+
   } catch (error) {
     message(error.message, true);
   }
@@ -450,6 +384,7 @@ async function loadChapters(storyId) {
     option.textContent =
       "Chương " + chapter.chapter_number +
       (chapter.title ? " - " + chapter.title : "");
+
     select.appendChild(option);
   });
 }
@@ -478,6 +413,9 @@ async function uploadImages() {
     const form = new FormData();
 
     for (const file of files) {
+      if (file.size > 10 * 1024 * 1024) {
+        return message("Mỗi ảnh phải nhỏ hơn 10 MB.", true);
+      }
       form.append("files", file);
     }
 
@@ -493,12 +431,14 @@ async function uploadImages() {
 
     message("Upload thành công " + result.images.length + " ảnh!");
     document.getElementById("images").value = "";
+
   } catch (error) {
     message(error.message, true);
   }
 }
-loadStories().catch(error => message(error.message, true));
-</script>
 
+loadStories().catch(error => message(error.message, true));
+
+</script>
 </body>
 </html>
