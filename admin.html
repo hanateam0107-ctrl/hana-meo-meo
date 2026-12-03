@@ -64,7 +64,20 @@ small{color:#777}
 <button onclick="loadStories()">Làm mới danh sách</button>
 <div id="stories">Chưa tải danh sách.</div>
 </div>
+<div class="card">
+<h2>🖼️ Thêm ảnh bìa truyện</h2>
+<p>Chọn truyện trước khi tải ảnh bìa.</p>
 
+<input
+  id="coverFile"
+  type="file"
+  accept="image/jpeg,image/png,image/webp,image/gif"
+>
+
+<button onclick="uploadCover()">Tải ảnh bìa lên</button>
+
+<div id="coverPreview"></div>
+</div>
 <div class="card">
 <h2>➕ Tạo chương mới</h2>
 <select id="storySelect">
