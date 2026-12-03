@@ -254,7 +254,9 @@ async function addStory() {
         title,
         cover_url: document.getElementById("cover").value.trim(),
         description: document.getElementById("description").value,
-        genres: document.getElementById("genres").value,
+        genres: [...document.querySelectorAll(
+  '#genreOptions input:checked'
+)].map(el => el.value).join(", "),
         status: document.getElementById("status").value,
         age_rating: document.getElementById("age").value
       })
@@ -265,7 +267,9 @@ async function addStory() {
     document.getElementById("title").value = "";
     document.getElementById("cover").value = "";
     document.getElementById("description").value = "";
-    document.getElementById("genres").value = "";
+    document.querySelectorAll(
+  '#genreOptions input'
+).forEach(el => el.checked = false);
 
     await loadStories();
   } catch (error) {
