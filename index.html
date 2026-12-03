@@ -2,236 +2,387 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hana Meo Meo - Đọc truyện tranh</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #faf8ff;
-      color: #393044;
-    }
-
-    header {
-      background: white;
-      padding: 18px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 12px #0000000c;
-    }
-
-    .logo {
-      color: #a477d5;
-      font-size: 24px;
-      font-weight: bold;
-    }
-
-    nav a {
-      color: #655477;
-      text-decoration: none;
-      margin-left: 16px;
-      font-size: 14px;
-    }
-
-    .hero {
-      margin: 25px auto;
-      padding: 35px 25px;
-      max-width: 1100px;
-      border-radius: 20px;
-      background: linear-gradient(120deg, #eadcff, #ffe5f1);
-    }
-
-    .hero h1 {
-      font-size: 28px;
-      margin-bottom: 12px;
-    }
-
-    .hero p {
-      color: #76677f;
-      line-height: 1.6;
-    }
-
-    .search {
-      display: block;
-      width: 90%;
-      max-width: 500px;
-      margin: 25px auto;
-      padding: 14px;
-      border: 1px solid #e5d9f1;
-      border-radius: 30px;
-      outline: none;
-      font-size: 15px;
-    }
-
-    main {
-      max-width: 1100px;
-      margin: auto;
-      padding: 10px 15px;
-    }
-
-    .section-title {
-      font-size: 21px;
-      margin: 25px 0 18px;
-      color: #8056aa;
-    }
-
-    .genres {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .genre {
-      background: #eee5fb;
-      color: #8056aa;
-      padding: 10px 16px;
-      border-radius: 20px;
-      font-size: 13px;
-    }
-
-    .stories {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-    }
-
-    .story {
-      background: white;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 3px 12px #00000008;
-    }
-
-    .cover {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      background: #eee5f5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #a18ab5;
-      font-size: 13px;
-    }
-
-    .story-info {
-      padding: 10px;
-    }
-
-    .story h3 {
-      font-size: 14px;
-      margin-bottom: 7px;
-    }
-
-    .story p {
-      color: #999;
-      font-size: 12px;
-    }
-
-    footer {
-      margin-top: 45px;
-      padding: 25px;
-      text-align: center;
-      background: white;
-      color: #9585a4;
-      font-size: 13px;
-    }
-
-    @media (max-width: 500px) {
-      header {
-        padding: 15px;
-      }
-
-      nav a {
-        margin-left: 8px;
-        font-size: 12px;
-      }
-
-      .logo {
-        font-size: 19px;
-      }
-
-      .hero {
-        margin: 15px;
-      }
-
-      .stories {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hana Meo Meo - Đọc truyện tranh</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf8ff;color:#393044;font-family:Arial,sans-serif}
+header{background:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #0000000c;position:sticky;top:0;z-index:5}
+.logo{color:#a477d5;font-size:23px;font-weight:bold;text-decoration:none}
+nav a{color:#655477;text-decoration:none;margin-left:15px;font-size:14px}
+.hero{margin:25px auto;padding:35px 25px;max-width:1100px;border-radius:20px;background:linear-gradient(120deg,#eadcff,#ffe5f1)}
+.hero h1{font-size:28px;margin-bottom:12px}
+.hero p{color:#76677f;line-height:1.6}
+.search{display:block;width:90%;max-width:500px;margin:25px auto;padding:14px;border:1px solid #e5d9f1;border-radius:30px;font-size:15px}
+main{max-width:1100px;margin:auto;padding:10px 15px}
+.section-title{font-size:21px;margin:25px 0 18px;color:#8056aa}
+.stories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.story{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #00000008;cursor:pointer;transition:.2s}
+.story:hover{transform:translateY(-3px)}
+.cover{width:100%;aspect-ratio:3/4;object-fit:cover;background:#eee5f5;display:block}
+.no-cover{width:100%;aspect-ratio:3/4;background:#eee5f5;display:grid;place-items:center;color:#a18ab5}
+.story-info{padding:11px}
+.story h3{font-size:14px;margin-bottom:8px;line-height:1.4}
+.story p{color:#999;font-size:12px;line-height:1.5}
+.tag{display:inline-block;background:#f4eafa;color:#875ba8;padding:4px 8px;border-radius:12px;font-size:11px;margin:2px}
+button{background:#a477d5;color:white;border:0;padding:11px 17px;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.4}
+.panel{background:white;padding:20px;border-radius:14px;margin:20px 0;box-shadow:0 3px 12px #00000008}
+.detail-cover{width:190px;max-width:40%;border-radius:12px;object-fit:cover}
+.detail-layout{display:flex;gap:22px;align-items:flex-start}
+.detail-text{flex:1;min-width:0}
+.chapter{display:block;padding:14px;border-bottom:1px solid #eee;text-decoration:none;color:#574269}
+.chapter:hover{background:#faf5ff}
+.reader{max-width:850px;margin:20px auto;text-align:center}
+.reader img{display:block;width:100%;height:auto;margin:0 auto 5px}
+.reader-title{padding:20px;text-align:center}
+.reader-controls{display:flex;justify-content:space-between;gap:10px;margin:15px 0}
+.reader-controls a{background:#a477d5;color:white;text-decoration:none;padding:11px;border-radius:8px}
+.empty{text-align:center;color:#93859d;padding:35px}
+footer{margin-top:45px;padding:25px;text-align:center;background:white;color:#9585a4;font-size:13px}
+.hidden{display:none!important}
+@media(max-width:700px){.stories{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.hero{margin:15px}.detail-cover{max-width:38%;}.logo{font-size:19px}nav a{margin-left:8px;font-size:12px}}
+@media(min-width:701px) and (max-width:950px){.stories{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">🐱 Hana Meo Meo</div>
-  <nav>
-    <a href="#">Trang chủ</a>
-    <a href="#">Thể loại</a>
-  </nav>
+<a class="logo" href="./">🐱 Hana Meo Meo</a>
+<nav>
+<a href="./">Trang chủ</a>
+<a href="#stories">Danh sách truyện</a>
+<a href="admin.html">Quản trị</a>
+</nav>
 </header>
 
-<section class="hero">
-  <h1>Welcome to Hana Meo Meo ♡</h1>
-  <p>Thế giới truyện tranh dành cho bạn.</p>
-  <p>Khám phá những câu chuyện thú vị mỗi ngày!</p>
+<section class="hero" id="hero">
+<h1>Welcome to Hana Meo Meo ♡</h1>
+<p>Thế giới truyện tranh dành cho bạn.</p>
+<p>Khám phá những câu chuyện thú vị mỗi ngày!</p>
 </section>
 
-<input class="search" type="search"
-  placeholder="Tìm kiếm truyện tranh...">
+<input class="search" id="search" type="search" placeholder="Tìm kiếm truyện tranh...">
 
 <main>
-  <h2 class="section-title">Thể loại truyện</h2>
+<section id="homeView">
+<h2 class="section-title">Truyện mới cập nhật</h2>
+<div class="stories" id="stories">
+<div class="empty">Đang tải truyện...</div>
+</div>
+</section>
 
-  <div class="genres">
-    <span class="genre">Romance</span>
-    <span class="genre">Drama</span>
-    <span class="genre">Fantasy</span>
-    <span class="genre">Comedy</span>
-    <span class="genre">Action</span>
-    <span class="genre">Adult 18+</span>
-  </div>
+<section id="detailView" class="hidden">
+<button onclick="goHome()">← Quay lại</button>
+<div class="panel" id="storyDetail"></div>
+<div class="panel">
+<h2 class="section-title">Danh sách chương</h2>
+<div id="chapterList"></div>
+</div>
+</section>
 
-  <h2 class="section-title">Truyện mới cập nhật</h2>
-
-  <div class="stories">
-    <article class="story">
-      <div class="cover">Ảnh bìa truyện</div>
-      <div class="story-info">
-        <h3>Truyện mẫu số 1</h3>
-        <p>Chapter 01</p>
-      </div>
-    </article>
-
-    <article class="story">
-      <div class="cover">Ảnh bìa truyện</div>
-      <div class="story-info">
-        <h3>Truyện mẫu số 2</h3>
-        <p>Chapter 01</p>
-      </div>
-    </article>
-
-    <article class="story">
-      <div class="cover">Ảnh bìa truyện</div>
-      <div class="story-info">
-        <h3>Truyện mẫu số 3</h3>
-        <p>Chapter 01</p>
-      </div>
-    </article>
-  </div>
+<section id="readerView" class="hidden">
+<button onclick="goHome()">← Trang chủ</button>
+<div class="reader-title">
+<h2 id="readerTitle"></h2>
+<p id="readerSubtitle"></p>
+</div>
+<div class="reader-controls">
+<a id="previousChapter" href="#">← Chương trước</a>
+<a id="nextChapter" href="#">Chương sau →</a>
+</div>
+<div class="reader" id="readerImages">
+<div class="empty">Đang tải ảnh...</div>
+</div>
+<div class="reader-controls">
+<a id="previousBottom" href="#">← Chương trước</a>
+<a id="nextBottom" href="#">Chương sau →</a>
+</div>
+</section>
 </main>
 
-<footer>
-  © 2026 Hana Meo Meo. All rights reserved.
-</footer>
+<footer>© 2026 Hana Meo Meo. All rights reserved.</footer>
 
+<script>
+const API = "https://hana-meo-meo-api.hanameomeo.workers.dev";
+
+let allStories = [];
+let currentStory = null;
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
+
+function goHome() {
+  location.href = "./";
+}
+
+function showView(name) {
+  document.getElementById("homeView").classList.toggle("hidden", name !== "home");
+  document.getElementById("detailView").classList.toggle("hidden", name !== "detail");
+  document.getElementById("readerView").classList.toggle("hidden", name !== "reader");
+  document.getElementById("hero").classList.toggle("hidden", name !== "home");
+  document.getElementById("search").classList.toggle("hidden", name !== "home");
+}
+
+async function getJSON(path) {
+  const response = await fetch(API + path);
+  if (!response.ok) throw new Error("Không thể tải dữ liệu");
+  return response.json();
+}
+
+function renderStories(items) {
+  const container = document.getElementById("stories");
+  container.replaceChildren();
+
+  if (!items.length) {
+    container.innerHTML = '<div class="empty">Chưa có truyện phù hợp.</div>';
+    return;
+  }
+
+  items.forEach(story => {
+    const card = document.createElement("article");
+    card.className = "story";
+    card.onclick = () => openStory(story.id);
+
+    if (story.cover_url) {
+      const img = document.createElement("img");
+      img.className = "cover";
+      img.src = story.cover_url;
+      img.alt = story.title;
+      img.loading = "lazy";
+      img.onerror = () => {
+        img.replaceWith(Object.assign(document.createElement("div"), {
+          className: "no-cover",
+          textContent: "🐱 Hana Meo Meo"
+        }));
+      };
+      card.appendChild(img);
+    } else {
+      const placeholder = document.createElement("div");
+      placeholder.className = "no-cover";
+      placeholder.textContent = "🐱 Hana Meo Meo";
+      card.appendChild(placeholder);
+    }
+
+    const info = document.createElement("div");
+    info.className = "story-info";
+
+    const title = document.createElement("h3");
+    title.textContent = story.title;
+
+    const status = document.createElement("p");
+    status.textContent =
+      story.status === "completed" ? "Đã hoàn thành" :
+      story.status === "hiatus" ? "Tạm ngưng" : "Đang tiến hành";
+
+    const genres = document.createElement("p");
+    genres.textContent = story.genres || "Chưa phân loại";
+
+    info.append(title, status, genres);
+    card.appendChild(info);
+    container.appendChild(card);
+  });
+}
+
+async function loadStories() {
+  try {
+    allStories = await getJSON("/api/stories");
+    renderStories(allStories);
+  } catch (error) {
+    document.getElementById("stories").innerHTML =
+      '<div class="empty">Không tải được truyện. Vui lòng thử tải lại trang.</div>';
+  }
+}
+
+document.getElementById("search").addEventListener("input", event => {
+  const keyword = event.target.value.toLowerCase().trim();
+  renderStories(allStories.filter(story =>
+    (story.title || "").toLowerCase().includes(keyword) ||
+    (story.genres || "").toLowerCase().includes(keyword)
+  ));
+});
+
+async function openStory(id) {
+  try {
+    const story = await getJSON("/api/stories/" + id);
+    currentStory = story;
+
+    showView("detail");
+
+    const detail = document.getElementById("storyDetail");
+    detail.replaceChildren();
+
+    const layout = document.createElement("div");
+    layout.className = "detail-layout";
+
+    if (story.cover_url) {
+      const img = document.createElement("img");
+      img.className = "detail-cover";
+      img.src = story.cover_url;
+      img.alt = story.title;
+      layout.appendChild(img);
+    }
+
+    const text = document.createElement("div");
+    text.className = "detail-text";
+
+    const title = document.createElement("h2");
+    title.textContent = story.title;
+
+    const description = document.createElement("p");
+    description.style.margin = "14px 0";
+    description.style.lineHeight = "1.7";
+    description.textContent = story.description || "Chưa có mô tả.";
+
+    const genres = document.createElement("p");
+    genres.textContent = "Thể loại: " + (story.genres || "Chưa phân loại");
+
+    const status = document.createElement("p");
+    status.textContent = "Trạng thái: " +
+      (story.status === "completed" ? "Đã hoàn thành" :
+       story.status === "hiatus" ? "Tạm ngưng" : "Đang tiến hành");
+
+    text.append(title, description, genres, status);
+    layout.appendChild(text);
+    detail.appendChild(layout);
+
+    const chapters = story.chapters || [];
+    const list = document.getElementById("chapterList");
+    list.replaceChildren();
+
+    if (!chapters.length) {
+      list.innerHTML = '<div class="empty">Truyện chưa có chương.</div>';
+    } else {
+      chapters.forEach(chapter => {
+        const link = document.createElement("a");
+        link.className = "chapter";
+        link.href = "?chapter=" + chapter.id;
+        link.textContent = "Chương " + chapter.chapter_number +
+          (chapter.title ? " - " + chapter.title : "");
+        list.appendChild(link);
+      });
+    }
+
+    history.pushState({}, "", "?story=" + id);
+    window.scrollTo(0, 0);
+  } catch (error) {
+    alert("Không tải được thông tin truyện.");
+  }
+}
+
+async function openChapter(chapterId) {
+  try {
+    const chapterImages = await getJSON(
+      "/api/chapters/" + chapterId + "/images"
+    );
+
+    const stories = await getJSON("/api/stories");
+    let found = null;
+
+    for (const story of stories) {
+      const detail = await getJSON("/api/stories/" + story.id);
+      const chapter = (detail.chapters || []).find(
+        item => String(item.id) === String(chapterId)
+      );
+
+      if (chapter) {
+        found = {story: detail, chapter};
+        break;
+      }
+    }
+
+    if (!found) {
+      throw new Error("Không tìm thấy chương");
+    }
+
+    currentStory = found.story;
+    const chapters = found.story.chapters || [];
+    const index = chapters.findIndex(
+      item => String(item.id) === String(chapterId)
+    );
+
+    showView("reader");
+
+    document.getElementById("readerTitle").textContent =
+      found.story.title;
+
+    document.getElementById("readerSubtitle").textContent =
+      "Chương " + found.chapter.chapter_number +
+      (found.chapter.title ? " - " + found.chapter.title : "");
+
+    const previous = chapters[index - 1];
+    const next = chapters[index + 1];
+
+    function setChapterLink(elementId, chapter) {
+      const element = document.getElementById(elementId);
+      if (chapter) {
+        element.href = "?chapter=" + chapter.id;
+        element.style.opacity = "1";
+        element.style.pointerEvents = "auto";
+      } else {
+        element.href = "#";
+        element.style.opacity = ".4";
+        element.style.pointerEvents = "none";
+      }
+    }
+
+    setChapterLink("previousChapter", previous);
+    setChapterLink("previousBottom", previous);
+    setChapterLink("nextChapter", next);
+    setChapterLink("nextBottom", next);
+
+    const reader = document.getElementById("readerImages");
+    reader.replaceChildren();
+
+    if (!chapterImages.length) {
+      reader.innerHTML = '<div class="empty">Chương này chưa có ảnh.</div>';
+    } else {
+      chapterImages.forEach(item => {
+        const img = document.createElement("img");
+        img.src = item.image_url;
+        img.alt = "Trang truyện";
+        img.loading = "lazy";
+        reader.appendChild(img);
+      });
+    }
+
+    history.pushState({}, "", "?chapter=" + chapterId);
+    window.scrollTo(0, 0);
+  } catch (error) {
+    alert("Không tải được chương: " + error.message);
+  }
+}
+
+async function startPage() {
+  await loadStories();
+
+  const params = new URLSearchParams(location.search);
+  const chapterId = params.get("chapter");
+  const storyId = params.get("story");
+
+  if (chapterId) {
+    await openChapter(chapterId);
+  } else if (storyId) {
+    await openStory(storyId);
+  }
+}
+
+window.addEventListener("popstate", () => {
+  const params = new URLSearchParams(location.search);
+  const chapterId = params.get("chapter");
+  const storyId = params.get("story");
+
+  if (chapterId) openChapter(chapterId);
+  else if (storyId) openStory(storyId);
+  else showView("home");
+});
+
+startPage();
+</script>
 </body>
 </html>
-
