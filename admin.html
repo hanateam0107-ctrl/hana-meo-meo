@@ -258,7 +258,6 @@ async function loadStories() {
     item.append(title, detail, document.createElement("br"), del);
     container.appendChild(item);
   });
-}
  {
   const data = await api("/api/stories");
   storiesData = data;
