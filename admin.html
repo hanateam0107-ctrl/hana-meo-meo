@@ -22,6 +22,28 @@ button.danger{background:#bd4141}
 .story strong{display:block;margin-bottom:8px}
 small{color:#777}
 #message{padding:12px;border-radius:8px;margin:10px 0;display:none}
+  .genre-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 20px;
+}
+
+.genre-grid label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: #faf5ff;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.genre-grid input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
 </style>
 </head>
 <body>
@@ -45,6 +67,29 @@ small{color:#777}
 <input id="title" placeholder="Tên truyện *">
 <input id="cover" placeholder="Đường dẫn ảnh bìa (có thể để trống)">
 <textarea id="description" placeholder="Mô tả truyện"></textarea>
+  <h3>Thể loại truyện</h3>
+<div id="genreOptions" class="genre-grid">
+  <label><input type="checkbox" value="18+"> 18+</label>
+  <label><input type="checkbox" value="Ngôn Tình"> Ngôn Tình</label>
+  <label><input type="checkbox" value="Comedy"> Comedy</label>
+  <label><input type="checkbox" value="Drama"> Drama</label>
+  <label><input type="checkbox" value="Huyền Huyễn"> Huyền Huyễn</label>
+  <label><input type="checkbox" value="Romance"> Romance</label>
+  <label><input type="checkbox" value="School Life"> School Life</label>
+  <label><input type="checkbox" value="Slice of Life"> Slice of Life</label>
+  <label><input type="checkbox" value="Historical"> Historical</label>
+  <label><input type="checkbox" value="Kinh Dị"> Kinh Dị</label>
+  <label><input type="checkbox" value="Mystery"> Mystery</label>
+  <label><input type="checkbox" value="Tâm Lý"> Tâm Lý</label>
+  <label><input type="checkbox" value="Harem"> Harem</label>
+  <label><input type="checkbox" value="Hiện Đại"> Hiện Đại</label>
+  <label><input type="checkbox" value="Âu Cổ"> Âu Cổ</label>
+  <label><input type="checkbox" value="Thanh Mai Trúc Mã"> Thanh Mai Trúc Mã</label>
+  <label><input type="checkbox" value="Nhân Thú"> Nhân Thú</label>
+  <label><input type="checkbox" value="Manhwa"> Manhwa</label>
+  <label><input type="checkbox" value="Manhua"> Manhua</label>
+  <label><input type="checkbox" value="Manga"> Manga</label>
+</div>
 <input id="genres" placeholder="Thể loại, ví dụ: Romance, Drama">
 <select id="status">
 <option value="ongoing">Đang tiến hành</option>
@@ -52,9 +97,9 @@ small{color:#777}
 <option value="hiatus">Tạm ngưng</option>
 </select>
 <select id="age">
-<option value="general">General</option>
-<option value="mature">Mature</option>
-<option value="adult">Adult</option>
+<option value="Phổ thông">Phổ thông</option>
+<option value="16+">16+</option>
+<option value="18+">18+</option>
 </select>
 <button onclick="addStory()">+ Thêm truyện</button>
 </div>
